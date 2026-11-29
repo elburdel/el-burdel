@@ -1,0 +1,221 @@
+/* ─── EL CONFESIONARIO CSS (mobile-first) ─── */
+/* Este archivo va en la carpeta css/ del proyecto (css/confesionario.css) */
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.cf-main {
+  flex: 1;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 16px 60px;
+}
+
+/* ── Portada: una ventana de confesionario (arco con celosía) ── */
+.cf-hero {
+  position: relative;
+  text-align: center;
+  padding: 56px 22px 28px;
+  margin-bottom: 28px;
+  border: 1px solid rgba(200,150,0,0.35);
+  border-radius: 140px 140px 8px 8px;
+  background:
+    linear-gradient(180deg, rgba(8,8,8,0.55), rgba(8,8,8,0.92) 70%),
+    repeating-linear-gradient(45deg,  transparent 0 14px, rgba(200,150,0,0.22) 14px 15px),
+    repeating-linear-gradient(-45deg, transparent 0 14px, rgba(200,150,0,0.22) 14px 15px),
+    var(--negro-2);
+}
+
+.cf-title {
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1.05;
+  letter-spacing: 4px;
+  color: var(--dorado);
+}
+
+.cf-intro {
+  max-width: 52ch;
+  margin: 14px auto 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--crema);
+}
+
+.cf-temas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 16px;
+  margin-top: 18px;
+  font-size: 13px;
+  color: var(--crema-2);
+}
+
+/* ── Estado de carga / error ── */
+.cf-estado {
+  text-align: center;
+  color: var(--crema-2);
+  padding: 40px 12px;
+}
+.cf-estado.error { color: var(--dorado-claro); }
+
+/* ── Formulario ── */
+.cf-escribir { margin-bottom: 40px; }
+
+.cf-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--crema);
+  margin-bottom: 8px;
+}
+
+.cf-textarea {
+  display: block;
+  width: 100%;
+  min-height: 160px;
+  padding: 14px 16px;
+  background: var(--negro-3);
+  border: 1px solid rgba(200,150,0,0.3);
+  border-radius: 8px;
+  color: var(--crema);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  resize: vertical;
+}
+.cf-textarea::placeholder { color: var(--crema-3); }
+.cf-textarea:focus-visible {
+  outline: 2px solid var(--dorado-claro);
+  outline-offset: 2px;
+}
+
+.cf-form-pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.cf-cuenta {
+  font-size: 12px;
+  color: var(--crema-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.cf-btn {
+  padding: 11px 26px;
+  background: var(--rojo-claro);
+  border: 1px solid var(--rojo-claro);
+  border-radius: 6px;
+  color: var(--crema);
+  font-family: var(--font-title);
+  font-size: 20px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.cf-btn:hover:not(:disabled) { background: var(--rojo); border-color: var(--dorado); }
+.cf-btn:focus-visible { outline: 2px solid var(--dorado-claro); outline-offset: 3px; }
+.cf-btn:disabled { opacity: 0.55; cursor: default; }
+
+.cf-msg {
+  min-height: 1.4em;
+  margin-top: 10px;
+  font-size: 14px;
+  color: #ff8a8a;
+}
+
+.cf-nota {
+  margin-top: 6px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--crema-3);
+}
+
+/* ── Confirmación de envío ── */
+.cf-gracias {
+  padding: 22px 20px;
+  border: 1px solid rgba(200,150,0,0.35);
+  border-left: 3px solid var(--dorado);
+  border-radius: 8px;
+  background: var(--negro-2);
+  font-size: 15px;
+  color: var(--crema);
+}
+.cf-gracias:focus { outline: none; }
+.cf-gracias-titulo {
+  font-family: var(--font-title);
+  font-size: 24px;
+  letter-spacing: 2px;
+  color: var(--dorado-claro);
+  margin-bottom: 4px;
+}
+
+.cf-btn-sec {
+  margin-top: 16px;
+  padding: 9px 16px;
+  background: transparent;
+  border: 1px solid rgba(200,150,0,0.4);
+  border-radius: 6px;
+  color: var(--dorado-claro);
+  font-family: var(--font-body);
+  font-size: 14px;
+  cursor: pointer;
+}
+.cf-btn-sec:hover { background: rgba(200,150,0,0.08); }
+.cf-btn-sec:focus-visible { outline: 2px solid var(--dorado-claro); outline-offset: 2px; }
+
+/* ── Mensajes publicados ── */
+.cf-sub {
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: 26px;
+  letter-spacing: 3px;
+  color: var(--dorado);
+  margin-bottom: 14px;
+}
+
+.cf-card {
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  background: var(--negro-2);
+  border: 1px solid rgba(200,150,0,0.15);
+  border-left: 3px solid var(--rojo-claro);
+  border-radius: 6px;
+}
+
+.cf-card-texto {
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--crema);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.cf-card-fecha {
+  display: block;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--crema-3);
+}
+
+.cf-vacio {
+  padding: 28px 12px;
+  text-align: center;
+  color: var(--crema-3);
+}
+
+@media (min-width: 640px) {
+  .cf-main { padding-top: 36px; }
+  .cf-hero { padding: 72px 48px 34px; }
+  .cf-title { font-size: 56px; letter-spacing: 6px; }
+  .cf-intro { font-size: 16px; }
+}
