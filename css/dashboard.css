@@ -277,7 +277,7 @@
 }
 
 @media (min-width: 640px) {
-  .dash-explora-grid { grid-template-columns: repeat(5, 1fr); }
+  .dash-explora-grid { grid-template-columns: repeat(6, 1fr); }
 }
 
 /* ─── CIERRE / IDLE DECORATIVO ─── */
