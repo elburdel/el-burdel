@@ -28,6 +28,7 @@ const ICONS = {
   equipo: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><rect x="8" y="5" width="32" height="38" rx="2"/><line x1="8" y1="24" x2="40" y2="24"/><circle cx="24" cy="24" r="5"/><rect x="16" y="5" width="16" height="8"/><rect x="16" y="35" width="16" height="8"/></svg>`,
   awards: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8h20v10a10 10 0 0 1-20 0z"/><path d="M14 11H7v3a7 7 0 0 0 7 7"/><path d="M34 11h7v3a7 7 0 0 1-7 7"/><line x1="24" y1="28" x2="24" y2="36"/><path d="M16 41h16"/><path d="M18 36h12v5H18z"/></svg>`,
   asesino: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M41 7L21 27"/><path d="M41 7l-9 2 7 7z"/><path d="M15 21l12 12"/><path d="M17 31L8 40"/></svg>`,
+  confesionario: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 42V20a14 14 0 0 1 28 0v22z"/><path d="M17 42V21a7 7 0 0 1 14 0v21"/><line x1="17" y1="27" x2="31" y2="27"/><line x1="17" y1="33" x2="31" y2="33"/><line x1="24" y1="14" x2="24" y2="42"/></svg>`,
 };
 
 const GROUPS = [
@@ -48,6 +49,7 @@ const GROUPS = [
       { key: "landing",   label: "Landing",   href: "admin-landing.html",  icon: ICONS.landing,   gc: "var(--c-galeria)" },
       { key: "horoscopo", label: "Horóscopo", href: "admin-horoscopo.html", icon: ICONS.horoscopo, gc: "var(--c-horoscopo)" },
       { key: "awards",    label: "BURDEL AWARDS 2026", href: "admin-awards.html",  icon: ICONS.awards,    gc: "var(--dorado)" },
+      { key: "confesionario", label: "EL CONFESIONARIO", href: "admin-confesionario.html", icon: ICONS.confesionario, gc: "var(--rojo-claro)" },
     ],
   },
   {
