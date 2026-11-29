@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>El Confesionario — El Burdel</title>
+  <meta name="description" content="Un espacio anónimo para confesar, descargar bronca o contar lo que nunca contaste." />
+  <link rel="icon" type="image/png" href="assets/img/logo.png" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/confesionario.css" />
+</head>
+<body>
+
+<main class="cf-main">
+
+  <header class="cf-hero">
+    <h1 class="cf-title">EL CONFESIONARIO</h1>
+    <p class="cf-intro">Acá podés decir lo que quieras, confesar lo que nunca contaste, descargar bronca o simplemente sacar algo de adentro. Nadie sabrá que fuiste vos... salvo la administración.</p>
+    <p class="cf-temas">
+      <span>🤫 Confesiones</span>
+      <span>🔥 Secretos</span>
+      <span>😡 Quejas y reclamos</span>
+      <span>💭 Pensamientos y reflexiones</span>
+      <span>🍷 Historias personales y experiencias</span>
+    </p>
+  </header>
+
+  <div class="cf-estado" id="cf-estado">Cargando...</div>
+
+  <div class="cf-app hidden" id="cf-app">
+
+    <section class="cf-escribir" aria-label="Escribir un mensaje">
+      <form id="cf-form" novalidate>
+        <label class="cf-label" for="cf-texto">Tu mensaje</label>
+        <textarea id="cf-texto" class="cf-textarea" rows="7" placeholder="Escribí lo que quieras, como quieras."></textarea>
+        <div class="cf-form-pie">
+          <span class="cf-cuenta" id="cf-cuenta">0 / 1500</span>
+          <button type="submit" class="cf-btn" id="cf-enviar">Confesar</button>
+        </div>
+        <p class="cf-msg" id="cf-msg" role="alert"></p>
+        <p class="cf-nota">Tu mensaje se revisa antes de publicarse y sale sin tu nombre. Solo la administración sabe quién lo escribió.</p>
+      </form>
+
+      <div class="cf-gracias hidden" id="cf-gracias" tabindex="-1" role="status">
+        <p class="cf-gracias-titulo">Recibimos tu mensaje.</p>
+        <p>Lo va a revisar la administración antes de publicarlo. Si se publica, va a aparecer acá sin tu nombre.</p>
+        <button type="button" class="cf-btn-sec" id="cf-otra">Escribir otro</button>
+      </div>
+    </section>
+
+    <section class="cf-publicadas" aria-label="Mensajes publicados">
+      <h2 class="cf-sub">Lo que ya se confesó</h2>
+      <div id="cf-lista"></div>
+    </section>
+
+  </div>
+
+</main>
+
+<!-- NAV BOTTOM -->
+<footer class="nav-bottom">
+  <div class="nav-bottom-inner">
+    <div class="nav-bottom-links">
+      <a href="index.html?ver=1" class="nav-bottom-link">Inicio</a>
+      <a href="noticias.html" class="nav-bottom-link">Noticias</a>
+      <a href="galeria.html" class="nav-bottom-link">Galería</a>
+      <a href="musica.html" class="nav-bottom-link">Música</a>
+      <a href="ranking.html" class="nav-bottom-link">Ranking</a>
+    </div>
+    <div class="nav-bottom-divider"></div>
+    <div class="nav-bottom-links">
+      <a href="terminos.html" class="nav-bottom-link">Términos</a>
+      <a href="privacidad.html" class="nav-bottom-link">Privacidad</a>
+    </div>
+    <p class="nav-bottom-copy">© 2026 El Burdel — Todos los derechos reservados</p>
+  </div>
+</footer>
+<script type="module" src="js/site-credit.js"></script>
+
+<script type="module" src="games/confesionario.js"></script>
+
+</body>
+</html>
