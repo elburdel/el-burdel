@@ -860,14 +860,16 @@ export function armarRespaldoCompleto(d) {
 // (finalistas de cualquier categoría normal) más los nominados de Oro que ya hubiera cargados.
 // Es solo aditivo: no toca categorías normales, finalistas, ni votos ya emitidos.
 // ronda2 = lo que está publicado ahora (leerRonda2). Devuelve {error} o {cambios, agregados, total, existia}.
-export function armarOroEnRonda2(categorias, ronda2, personas) {
+export function armarOroEnRonda2(categorias, ronda2, personas, opciones = {}) {
   const existentes = new Set(personas.map((p) => p.id));
   const nombreDe = (pid) => { const p = personas.find((x) => x.id === pid); return p ? p.nombre : "\uffff"; };
   const participantes = new Set();
   for (const c of ronda2) if (c.tipo !== "oro") for (const f of c.finalistas) participantes.add(f.pid);
   const oroAdmin = categorias.find((c) => c.tipo === "oro") || null;
   if (oroAdmin) for (const n of oroAdmin.nominados) participantes.add(n.pid);
-  const deseados = [...participantes].filter((pid) => existentes.has(pid));
+  // opciones.todas → todas las personas cargadas; opciones.pids → solo esas; si no, los participantes de la 2ª votación.
+  const base = opciones.todas ? personas.map((p) => p.id) : (Array.isArray(opciones.pids) ? opciones.pids : [...participantes]);
+  const deseados = [...new Set(base)].filter((pid) => existentes.has(pid));
   if (!deseados.length) return { error: "No hay personas participando para armar Burdel de Oro." };
 
   let id = oroAdmin ? oroAdmin.id : "burdel_de_oro";
