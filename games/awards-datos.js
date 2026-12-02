@@ -850,3 +850,51 @@ export function armarRespaldoCompleto(d) {
     categoriasPublicadas2: d.ronda2 || null,
   };
 }
+
+
+// ════════════════════════════════════════════════════════════
+//  Burdel de Oro con la segunda votación YA ABIERTA
+// ════════════════════════════════════════════════════════════
+
+// Suma Burdel de Oro a la segunda votación en marcha, con TODAS las personas que participan
+// (finalistas de cualquier categoría normal) más los nominados de Oro que ya hubiera cargados.
+// Es solo aditivo: no toca categorías normales, finalistas, ni votos ya emitidos.
+// ronda2 = lo que está publicado ahora (leerRonda2). Devuelve {error} o {cambios, agregados, total, existia}.
+export function armarOroEnRonda2(categorias, ronda2, personas) {
+  const existentes = new Set(personas.map((p) => p.id));
+  const nombreDe = (pid) => { const p = personas.find((x) => x.id === pid); return p ? p.nombre : "\uffff"; };
+  const participantes = new Set();
+  for (const c of ronda2) if (c.tipo !== "oro") for (const f of c.finalistas) participantes.add(f.pid);
+  const oroAdmin = categorias.find((c) => c.tipo === "oro") || null;
+  if (oroAdmin) for (const n of oroAdmin.nominados) participantes.add(n.pid);
+  const deseados = [...participantes].filter((pid) => existentes.has(pid));
+  if (!deseados.length) return { error: "No hay personas participando para armar Burdel de Oro." };
+
+  let id = oroAdmin ? oroAdmin.id : "burdel_de_oro";
+  if (!oroAdmin && categorias.some((c) => c.id === id)) id = "burdel_oro_" + Date.now().toString(36).slice(-6);
+  const nombre = oroAdmin ? oroAdmin.nombre : "Burdel de Oro";
+  const enR2 = ronda2.find((c) => c.id === id) || null;
+  const yaEstan = new Set(enR2 ? enR2.finalistas.map((f) => f.pid) : []);
+  const nuevos = deseados.filter((pid) => !yaEstan.has(pid)).sort((a, b) => nombreDe(a).localeCompare(nombreDe(b), "es", { sensitivity: "base" }) || a.localeCompare(b));
+  if (!nuevos.length) return { error: null, cambios: {}, agregados: 0, total: yaEstan.size, existia: !!enR2, nombre };
+
+  const cambios = {};
+  let orden = enR2 ? proximoOrden(enR2.finalistas) : 1;
+  const ordenCat = oroAdmin ? oroAdmin.orden : (categorias.reduce((m, c) => Math.max(m, Number.isFinite(c.orden) && c.orden !== 9999 ? c.orden : 0), 0) + 1);
+  if (!oroAdmin) {
+    cambios[`awards/admin/categorias/${id}/nombre`] = nombre;
+    cambios[`awards/admin/categorias/${id}/orden`] = ordenCat;
+    cambios[`awards/admin/categorias/${id}/tipo`] = "oro";
+  }
+  const adminNom = new Set(oroAdmin ? oroAdmin.nominados.map((n) => n.pid) : []);
+  const fin = {};
+  for (const pid of nuevos) {
+    const o = orden++;
+    fin[pid] = { orden: o };
+    if (!adminNom.has(pid)) cambios[`awards/admin/categorias/${id}/nominados/${pid}`] = { orden: o };
+    cambios[`awards/personas/${pid}/r2`] = true;
+  }
+  if (!enR2) cambios[`awards/ronda2/${id}`] = { nombre, orden: ordenCat, tipo: "oro", finalistas: fin };
+  else for (const pid of nuevos) cambios[`awards/ronda2/${id}/finalistas/${pid}`] = fin[pid];
+  return { error: null, cambios, agregados: nuevos.length, total: yaEstan.size + nuevos.length, existia: !!enR2, nombre };
+}
