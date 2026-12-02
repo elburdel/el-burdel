@@ -1208,7 +1208,7 @@ async function reabrirSegunda() {
 }
 
 // Suma Burdel de Oro (todos los participantes) a la segunda votación que ya está abierta.
-async function sumarOroEnVotacion() {
+async function sumarOroEnVotacion(opciones = {}) {
   if (fase !== "ronda2_abierta") return;
   const btn = $("aw-v2-oro-btn");
   btn.disabled = true;
@@ -1217,7 +1217,7 @@ async function sumarOroEnVotacion() {
     await cargarTodo();
     if (fase !== "ronda2_abierta") { renderTodo(); return; }
     const r2 = leerRonda2((await get(ref(db, "awards/ronda2"))).val());
-    const plan = armarOroEnRonda2(categorias, r2, personas);
+    const plan = armarOroEnRonda2(categorias, r2, personas, opciones);
     if (plan.error) { mensaje("aw-v2-oro-msg", plan.error, "error"); return; }
     if (!plan.agregados) { mensaje("aw-v2-oro-msg", `${plan.nombre} ya está en la votación con ${plan.total} nominados. No hay nada para agregar.`, "ok"); return; }
     const texto = plan.existia
@@ -1299,6 +1299,14 @@ function renderVotacion2() {
   $("aw-v2-estado").textContent = estados[fase] || "";
   $("aw-v2-actualizar").classList.toggle("hidden", !(fase === "ronda2_abierta" || fase === "ronda2_cerrada" || fase === "finalistas_definidos"));
   $("aw-v2-oro").classList.toggle("hidden", fase !== "ronda2_abierta");
+  if (fase === "ronda2_abierta") {
+    const sel = $("aw-v2-oro-sel");
+    sel.textContent = "";
+    const o0 = el("option", "", "Agregar una persona...");
+    o0.value = "";
+    sel.appendChild(o0);
+    for (const p of personas) { const o = el("option", "", p.nombre); o.value = p.id; sel.appendChild(o); }
+  }
   if (!(fase === "finalistas_definidos" || fase === "ronda2_abierta" || fase === "ronda2_cerrada")) return;
   const cats = ordenarRonda2(categoriasRonda2(categorias, finalistas));
   if (!cats.length) { lista.appendChild(el("p", "aw-vacio", "Sin datos todavía. Apretá «Actualizar».")); return; }
@@ -1654,7 +1662,9 @@ async function iniciar() {
   $("aw-rt-respaldo").addEventListener("click", descargarRespaldoCompleto);
   $("aw-rt-boton").addEventListener("click", reiniciarTodo);
   $("aw-v2-actualizar").addEventListener("click", () => cargarVotacion2(true));
-  $("aw-v2-oro-btn").addEventListener("click", sumarOroEnVotacion);
+  $("aw-v2-oro-btn").addEventListener("click", () => sumarOroEnVotacion());
+  $("aw-v2-oro-todas").addEventListener("click", () => sumarOroEnVotacion({ todas: true }));
+  $("aw-v2-oro-sel").addEventListener("change", (ev) => { const pid = ev.target.value; ev.target.value = ""; if (pid) sumarOroEnVotacion({ pids: [pid] }); });
   $("aw-fd-buscar").addEventListener("input", renderFotosDefinitivas);
   $("aw-fd-pendientes").addEventListener("change", renderFotosDefinitivas);
   $("aw-c-expandir").addEventListener("click", () => { for (const c of categorias) expandidas.add(c.id); renderCategorias(); });
