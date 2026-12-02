@@ -1236,6 +1236,36 @@ async function sumarOroEnVotacion() {
   }
 }
 
+// Saca a una persona de Burdel de Oro con la segunda votación abierta.
+// Si ya tenía votos, también se borran esos votos para que quienes los dieron puedan volver a votar.
+async function quitarOroDeVotacion(cid, pid) {
+  if (fase !== "ronda2_abierta") return;
+  const nombre = nombrePersonaChico(pid);
+  mensaje("aw-v2-msg", "Revisando...");
+  try {
+    const r2 = leerRonda2((await get(ref(db, "awards/ronda2"))).val());
+    const cat = r2.find((c) => c.id === cid && c.tipo === "oro");
+    if (!cat || !cat.finalistas.some((f) => f.pid === pid)) { mensaje("aw-v2-msg", "Esa persona ya no está en Burdel de Oro.", "ok"); cargarVotacion2(true); return; }
+    if (cat.finalistas.length <= 2) { mensaje("aw-v2-msg", "Burdel de Oro necesita al menos 2 nominados.", "error"); return; }
+    const votos = (await get(ref(db, `awards/votos2/${cid}`))).val() || {};
+    const conVoto = Object.entries(votos).filter(([, v]) => v && v.p === pid).map(([uid]) => uid);
+    const texto = `¿Sacar a «${nombre}» de Burdel de Oro?` + (conVoto.length ? `\n\nYa tiene ${conVoto.length} voto(s). Se borran y esas personas van a poder volver a votar en Burdel de Oro.` : "") + "\n\nLas demás categorías no se tocan.";
+    if (!window.confirm(texto)) { mensaje("aw-v2-msg", ""); return; }
+    const cambios = {
+      [`awards/ronda2/${cid}/finalistas/${pid}`]: null,
+      [`awards/admin/categorias/${cid}/nominados/${pid}`]: null,
+    };
+    for (const uid of conVoto) cambios[`awards/votos2/${cid}/${uid}`] = null;
+    await update(ref(db), cambios); // una sola escritura: todo o nada
+    await cargarTodo();
+    mensaje("aw-v2-msg", `«${nombre}» salió de Burdel de Oro.`, "ok");
+    renderTodo();
+    cargarVotacion2(true);
+  } catch (e) {
+    mensaje("aw-v2-msg", errorLegible(e), "error");
+  }
+}
+
 async function cargarVotacion2(forzar) {
   if (fase !== "finalistas_definidos" && fase !== "ronda2_abierta" && fase !== "ronda2_cerrada") { renderVotacion2(); return; }
   try {
@@ -1284,13 +1314,25 @@ function renderVotacion2() {
     cab.appendChild(tit);
     caja.appendChild(cab);
     const fl = el("div", "aw-lista");
-    for (const f of c.finalistas) {
+    // Orden alfabético por nombre (solo al mostrar; no cambia lo guardado).
+    const nomF = (f) => nombrePersonaChico(f.pid);
+    const ordenados = [...c.finalistas].sort((a, b) => nomF(a).localeCompare(nomF(b), "es", { sensitivity: "base" }) || a.pid.localeCompare(b.pid));
+    for (const f of ordenados) {
       const p = personaPorId(f.pid);
       const fila = el("div", "aw-fila chica");
       fila.appendChild(avatar(p ? p.nombre : "?", p ? p.foto : null));
       const d = el("div", "aw-datos");
       d.appendChild(el("div", "aw-nombre", p ? p.nombre : "(persona eliminada)"));
       fila.appendChild(d);
+      if (c.tipo === "oro" && fase === "ronda2_abierta") {
+        const a2 = el("div", "aw-acciones");
+        const bq = el("button", "aw-btn aw-btn-mini aw-btn-peligro", "✕");
+        bq.type = "button";
+        bq.title = "Sacar de Burdel de Oro";
+        bq.addEventListener("click", () => quitarOroDeVotacion(c.id, f.pid));
+        a2.appendChild(bq);
+        fila.appendChild(a2);
+      }
       fl.appendChild(fila);
     }
     caja.appendChild(fl);
