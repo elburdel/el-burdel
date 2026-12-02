@@ -246,7 +246,10 @@ function renderLista() {
     sec.appendChild(el("h2", "awp-cat-titulo", c.nombre));
     sec.appendChild(el("div", "awp-cat-estado", misVotos[c.id] ? "Voto registrado" : (c.tipo === "oro" ? "Categoría especial · elegí uno" : "Elegí uno")));
     const grid = el("div", "awp-grid");
-    for (const f of c.finalistas) { const t = tarjeta(c, f); if (t) grid.appendChild(t); }
+    // Orden alfabético por nombre (sin distinguir mayúsculas ni acentos); no toca lo guardado en Firebase.
+    const nom = (f) => (personas[f.pid] ? personas[f.pid].nombre : "");
+    const ordenados = [...c.finalistas].sort((a, b) => nom(a).localeCompare(nom(b), "es", { sensitivity: "base" }) || a.pid.localeCompare(b.pid));
+    for (const f of ordenados) { const t = tarjeta(c, f); if (t) grid.appendChild(t); }
     sec.appendChild(grid);
     lista.appendChild(sec);
   }
