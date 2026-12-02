@@ -27,7 +27,7 @@ import {
   TEXTO_REINICIO_TODO, reiniciableTodo, armarReinicioTotal, armarRespaldoCompleto,
   TEXTO_PUBLICAR, contarVotos2, rankingRonda2, lideresPorVotos, aceptarGanadoresPorVotos, validarPublicacionFinal, armarPublicacionFinal, votosPorUsuario,
   TEXTO_REINICIO, reiniciable, armarReinicio, armarRespaldo, leerEdicion,
-  oroEditable, personasEditable, leerFinalistas, categoriasRonda2, validarApertura2, armarApertura2, ordenarRonda2, contarParticipacion,
+  oroEditable, personasEditable, leerFinalistas, categoriasRonda2, validarApertura2, armarApertura2, ordenarRonda2, contarParticipacion, leerRonda2, armarOroEnRonda2,
 } from "./awards-datos.js";
 
 const $ = (id) => document.getElementById(id);
@@ -1207,6 +1207,35 @@ async function reabrirSegunda() {
   } catch (e) { mensaje("aw-etapa-msg", errorLegible(e), "error"); }
 }
 
+// Suma Burdel de Oro (todos los participantes) a la segunda votación que ya está abierta.
+async function sumarOroEnVotacion() {
+  if (fase !== "ronda2_abierta") return;
+  const btn = $("aw-v2-oro-btn");
+  btn.disabled = true;
+  mensaje("aw-v2-oro-msg", "Revisando...");
+  try {
+    await cargarTodo();
+    if (fase !== "ronda2_abierta") { renderTodo(); return; }
+    const r2 = leerRonda2((await get(ref(db, "awards/ronda2"))).val());
+    const plan = armarOroEnRonda2(categorias, r2, personas);
+    if (plan.error) { mensaje("aw-v2-oro-msg", plan.error, "error"); return; }
+    if (!plan.agregados) { mensaje("aw-v2-oro-msg", `${plan.nombre} ya está en la votación con ${plan.total} nominados. No hay nada para agregar.`, "ok"); return; }
+    const texto = plan.existia
+      ? `«${plan.nombre}» ya está en la votación. Se van a agregar ${plan.agregados} nominado(s) que faltan (quedan ${plan.total}). Los votos ya emitidos no se tocan. ¿Agregar?`
+      : `Vas a SUMAR «${plan.nombre}» a la segunda votación abierta, con ${plan.total} nominados (todos los participantes). Las demás categorías y los votos ya emitidos no se tocan. Los usuarios tienen que recargar la página para verla. ¿Sumar ahora?`;
+    if (!window.confirm(texto)) { mensaje("aw-v2-oro-msg", ""); return; }
+    await update(ref(db), plan.cambios); // una sola escritura: todo o nada
+    await cargarTodo();
+    mensaje("aw-v2-oro-msg", `Listo: ${plan.nombre} quedó en la votación con ${plan.total} nominados.`, "ok");
+    renderTodo();
+    cargarVotacion2(true);
+  } catch (e) {
+    mensaje("aw-v2-oro-msg", errorLegible(e), "error");
+  } finally {
+    btn.disabled = false;
+  }
+}
+
 async function cargarVotacion2(forzar) {
   if (fase !== "finalistas_definidos" && fase !== "ronda2_abierta" && fase !== "ronda2_cerrada") { renderVotacion2(); return; }
   try {
@@ -1239,6 +1268,7 @@ function renderVotacion2() {
   };
   $("aw-v2-estado").textContent = estados[fase] || "";
   $("aw-v2-actualizar").classList.toggle("hidden", !(fase === "ronda2_abierta" || fase === "ronda2_cerrada" || fase === "finalistas_definidos"));
+  $("aw-v2-oro").classList.toggle("hidden", fase !== "ronda2_abierta");
   if (!(fase === "finalistas_definidos" || fase === "ronda2_abierta" || fase === "ronda2_cerrada")) return;
   const cats = ordenarRonda2(categoriasRonda2(categorias, finalistas));
   if (!cats.length) { lista.appendChild(el("p", "aw-vacio", "Sin datos todavía. Apretá «Actualizar».")); return; }
@@ -1582,6 +1612,7 @@ async function iniciar() {
   $("aw-rt-respaldo").addEventListener("click", descargarRespaldoCompleto);
   $("aw-rt-boton").addEventListener("click", reiniciarTodo);
   $("aw-v2-actualizar").addEventListener("click", () => cargarVotacion2(true));
+  $("aw-v2-oro-btn").addEventListener("click", sumarOroEnVotacion);
   $("aw-fd-buscar").addEventListener("input", renderFotosDefinitivas);
   $("aw-fd-pendientes").addEventListener("change", renderFotosDefinitivas);
   $("aw-c-expandir").addEventListener("click", () => { for (const c of categorias) expandidas.add(c.id); renderCategorias(); });
