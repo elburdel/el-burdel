@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>El Burdel al Desnudo</title>
+  <link rel="icon" type="image/png" href="assets/img/logo.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Anton&family=Courier+Prime:wght@400;700&family=Oswald&family=Permanent+Marker&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/al-desnudo.css" />
+</head>
+<body>
+
+<main class="ad-main">
+  <h1 class="ad-titulo">El Burdel al Desnudo</h1>
+  <p class="ad-campo">Publicación ficticia de entretenimiento.</p>
+  <div class="ad-aviso" id="estado">Cargando…</div>
+  <section id="portada" class="hidden">
+    <div class="ad-zoom" id="zoom"><div class="ad-destacada" id="tapa"></div></div>
+    <div class="ad-fila" style="justify-content:center"><button type="button" class="ad-item" id="ampliar">Ampliar</button></div>
+  </section>
+  <section id="archivo" class="hidden">
+    <h2 class="ad-titulo">Archivo</h2>
+    <div class="ad-grid" id="items"></div>
+    <div class="ad-fila" style="justify-content:center"><button type="button" class="ad-item hidden" id="mas">Ver más</button></div>
+  </section>
+</main>
+
+<footer class="nav-bottom">
+  <div class="nav-bottom-inner">
+    <div class="nav-bottom-links">
+      <a href="index.html?ver=1" class="nav-bottom-link">Inicio</a>
+      <a href="noticias.html" class="nav-bottom-link">Noticias</a>
+      <a href="galeria.html" class="nav-bottom-link">Galería</a>
+      <a href="musica.html" class="nav-bottom-link">Música</a>
+      <a href="ranking.html" class="nav-bottom-link">Ranking</a>
+    </div>
+    <div class="nav-bottom-divider"></div>
+    <div class="nav-bottom-links">
+      <a href="terminos.html" class="nav-bottom-link">Términos</a>
+      <a href="privacidad.html" class="nav-bottom-link">Privacidad</a>
+    </div>
+    <button class="nav-bottom-link" style="background:none;border:none;cursor:pointer;" onclick="handleLogout()">Cerrar sesión</button>
+    <p class="nav-bottom-copy">© 2026 El Burdel — Todos los derechos reservados</p>
+  </div>
+</footer>
+<script type="module" src="js/site-credit.js"></script>
+<script type="module" src="games/al-desnudo.js"></script>
+</body>
+</html>
