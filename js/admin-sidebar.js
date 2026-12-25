@@ -9,6 +9,7 @@
 // ============================================================
 
 const ICONS = {
+  aldesnudo: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="6" width="28" height="36" rx="2"/><line x1="16" y1="13" x2="32" y2="13"/><circle cx="24" cy="24" r="5"/><path d="M16 37c1-5 4-7 8-7s7 2 8 7"/></svg>`,
   crown: `<svg viewBox="0 0 48 48" fill="currentColor"><path d="M8 34l-3-16 9 7 10-13 10 13 9-7-3 16z"/><rect x="8" y="34" width="32" height="5" rx="1"/></svg>`,
   usuarios: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="16" r="8"/><path d="M8 40c0-8.8 7.2-16 16-16s16 7.2 16 16"/></svg>`,
   sesion: `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="4" fill="currentColor" stroke="none"/><path d="M17 17a10 10 0 0 0 0 14"/><path d="M31 17a10 10 0 0 1 0 14"/><path d="M11 11a18 18 0 0 0 0 26"/><path d="M37 11a18 18 0 0 1 0 26"/></svg>`,
@@ -50,6 +51,7 @@ const GROUPS = [
       { key: "horoscopo", label: "Horóscopo", href: "admin-horoscopo.html", icon: ICONS.horoscopo, gc: "var(--c-horoscopo)" },
       { key: "awards",    label: "BURDEL AWARDS 2026", href: "admin-awards.html",  icon: ICONS.awards,    gc: "var(--dorado)" },
       { key: "confesionario", label: "EL CONFESIONARIO", href: "admin-confesionario.html", icon: ICONS.confesionario, gc: "var(--rojo-claro)" },
+      { key: "aldesnudo", label: "AL DESNUDO", href: "admin-al-desnudo.html", icon: ICONS.aldesnudo, gc: "var(--rojo-claro)" },
     ],
   },
   {
