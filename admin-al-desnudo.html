@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Admin Al Desnudo — El Burdel</title>
+  <link rel="icon" type="image/png" href="assets/img/logo.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Anton&family=Courier+Prime:wght@400;700&family=Oswald&family=Permanent+Marker&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+  <link rel="stylesheet" href="css/al-desnudo.css" />
+</head>
+<body>
+
+<main class="ad-main hidden" id="panel">
+  <div class="ad-fila"><h1 class="ad-titulo">El Burdel al Desnudo</h1><a class="admin-btn secondary small" href="al-desnudo.html">Ver revista</a></div>
+  <div class="ad-aviso hidden" id="aviso" role="status"></div>
+
+  <section id="lista">
+    <button type="button" class="admin-btn primary" id="btn-nuevo">+ Nuevo ejemplar</button>
+    <div class="ad-grid" id="items" style="margin-top:14px"></div>
+  </section>
+
+  <section id="editor" class="hidden ad-editor" data-tab="editar">
+<div style="grid-column:1/-1">
+    <div class="ad-fila"><button type="button" class="admin-btn secondary small" id="btn-volver">← Ejemplares</button><strong id="estado"></strong></div>
+    <div class="ad-fila" style="justify-content:flex-start">
+      <button type="button" class="admin-btn secondary small" id="btn-guardar">Guardar borrador</button>
+      <button type="button" class="admin-btn primary small" id="btn-publicar">Publicar</button>
+      <button type="button" class="admin-btn secondary small hidden" id="btn-retirar">Retirar</button>
+      <button type="button" class="admin-btn secondary small" id="btn-eliminar">Eliminar</button>
+    </div>
+    <div class="ad-tabs">
+      <button type="button" class="admin-btn primary small" data-tab-btn="editar">Editar</button>
+      <button type="button" class="admin-btn secondary small" data-tab-btn="vista">Vista previa</button>
+    </div>
+</div>
+    <div class="ad-col-form">
+      <label class="ad-campo">Número<input type="number" id="numero" min="1" step="1" /></label>
+      <label class="ad-campo">Fecha<input type="date" id="fecha" /></label>
+      <label class="ad-campo">Cintillo (opcional, máx. 50)<input type="text" id="cintillo" maxlength="50" /></label>
+      <details id="sel"><summary>Diseño: <strong id="sel-nombre"></strong> (tocá para cambiar)</summary><div class="ad-selector" id="disenos"></div></details>
+      <div id="historias"></div>
+    </div>
+    <div class="ad-col-vista">
+      <label class="ad-campo"><input type="checkbox" id="arrastrar" style="display:inline;width:auto" /> Arrastrar fotos para encuadrar</label>
+      <div class="ad-vista" id="vista"></div>
+      <p class="ad-campo" id="no-entra"></p>
+    </div>
+  </section>
+</main>
+
+<script type="module" src="games/al-desnudo-admin.js"></script>
+<script type="module">
+  import { initNavbar } from "./js/navbar.js";
+  import { mountAdminSidebar } from "./js/admin-sidebar.js";
+  initNavbar();
+  mountAdminSidebar("aldesnudo");
+</script>
+</body>
+</html>
